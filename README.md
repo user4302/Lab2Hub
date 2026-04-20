@@ -15,16 +15,31 @@ A complete, interactive Python CLI tool for managing GitLab to GitHub repository
 
 ## Prerequisites
 
-Install the required Python libraries:
+**Virtual Environment Required**
+
+This project should always be run inside a virtual environment to ensure dependency isolation and avoid conflicts with system packages.
+
+### Setup with uv (Recommended)
 
 ```bash
-pip install -r requirements.txt
+# Install dependencies and create virtual environment
+uv sync
+
+# Activate the virtual environment (if needed manually)
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 ```
 
-Or install manually:
+### Alternative: Traditional venv Setup
 
 ```bash
-pip install python-gitlab PyGithub console-menu
+# Create virtual environment
+python -m venv venv
+
+# Activate it
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install in development mode
+pip install -e .
 ```
 
 ## Configuration
@@ -65,7 +80,14 @@ export GITLAB_GROUP_ID="12345678"  # Your GitLab Group ID
 ### Basic Usage
 
 ```bash
-python mirror_manager.py
+# With uv (recommended)
+uv run mirror-manager
+
+# Or with activated venv
+mirror-manager
+
+# Or directly with python
+python -m gitlab_mirror.cli
 ```
 
 ### Sync Mode - Force Mirror Updates
@@ -73,9 +95,13 @@ python mirror_manager.py
 If your mirrors are not syncing existing content automatically, you can trigger manual sync:
 
 ```bash
-python mirror_manager.py --sync
+# With uv (recommended)
+uv run mirror-manager --sync
 # or short form:
-python mirror_manager.py -s
+uv run mirror-manager -s
+
+# Or with activated venv
+mirror-manager --sync
 ```
 
 This mode:
@@ -116,11 +142,20 @@ git push github main  # Direct push to GitHub
 
 ```
 gitlab-mirror-to-github/
-├── mirror_manager.py      # Main CLI application
-├── requirements.txt       # Python dependencies
-├── README.md             # This file
-├── .gitignore            # Git ignore file
-├── agents.md             # Project AI constitution
+├── gitlab_mirror/        # Main package
+│   ├── __init__.py
+│   ├── cli.py            # CLI entry point
+│   ├── config.py         # Configuration management
+│   └── manager.py        # Core mirroring logic
+├── tests/                # Test suite
+│   ├── __init__.py
+│   └── test_config.py
+├── pyproject.toml        # Project configuration and dependencies
+├── uv.lock              # Dependency lock file (uv)
+├── README.md            # This file
+├── .gitignore           # Git ignore file
+├── agents.md            # Project AI constitution
+├── .env.example         # Environment variables template
 └── .cache/mirror_registry.json  # Runtime state (auto-generated)
 ```
 
@@ -177,16 +212,20 @@ The tool includes comprehensive error handling for:
 
 **"Mirror not syncing existing content"**
 - GitLab mirrors only sync NEW commits after setup
-- Use sync mode: `python mirror_manager.py --sync`
+- Use sync mode: `uv run mirror-manager --sync`
 - Or push any commit to trigger automatic sync
 - The sync mode forces immediate push of existing content
 
 ### Debug Mode
 
-For detailed error information, run with Python's verbose mode:
+For detailed error information, run with verbose mode:
 
 ```bash
-python -v mirror_manager.py
+# With uv (recommended)
+uv run mirror-manager -v
+
+# Or with Python verbose mode
+uv run python -v -m gitlab_mirror.cli
 ```
 
 ## Development
