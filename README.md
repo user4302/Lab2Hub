@@ -1,259 +1,225 @@
 # GitLab to GitHub Mirror Manager
 
-A complete, interactive Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way synchronization support.
+A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way synchronization support. 
 
-## Features
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python](https://img.shields.io/badge/python-3.8+-green.svg)
+![Version](https://img.shields.io/badge/version-1.4.1-orange.svg)
 
-- 🔍 **Project Discovery** - Automatically discovers all projects in your GitLab group
-- 📝 **Batch Selection** - Select multiple projects using comma-separated input (e.g., "1,2,3" or "1-3")
-- 🔄 **One-Click Mirroring** - Creates GitHub repos and sets up GitLab push mirrors
-- 🔄 **2-Way Sync** - Configures both push mirror and local git remote for bidirectional workflow
-- 🔁 **Manual Sync Trigger** - Force immediate sync of existing mirrors to push existing content
-- 💾 **State Persistence** - JSON registry remembers which projects are already mirrored
-- 🎯 **Interactive Interface** - User-friendly console menu with status indicators
-- 🛡️ **Safe Re-running** - Won't duplicate existing mirrors or configurations
+## Features 
+
+- **Interactive CLI**: User-friendly command-line interface for managing mirrors
+- **2-Way Sync**: Supports GitLab-to-Github mirroring with local synchronization
+- **Batch Operations**: Select and process multiple projects at once
+- **Read-Only Mode**: Preview operations without making changes
+- **Registry Management**: JSON-based state persistence for mirror tracking
+- **Error Handling**: Robust error handling with retry mechanisms
+- **Local Git Integration**: Automatic setup of GitHub remotes in local repos
+
+## Tech Stack / Built With 
+
+![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
+![GitLab API](https://img.shields.io/badge/python--gitlab-4.0.0+-orange.svg)
+![GitHub API](https://img.shields.io/badge/PyGithub-2.0.0+-black.svg)
+![Console Menu](https://img.shields.io/badge/console--menu-0.8.0+-purple.svg)
+
+- **Python 3.8+** - Core runtime
+- **python-gitlab** - GitLab API client
+- **PyGithub** - GitHub API client  
+- **console-menu** - Interactive CLI menus
+- **python-dotenv** - Environment variable management
 
 ## Prerequisites
 
-**Virtual Environment Required**
+- Python 3.8 or higher
+- Git installed and configured
+- GitLab account with appropriate permissions
+- GitHub account with repository creation permissions
+- GitLab Personal Access Token with `api` scope
+- GitHub Personal Access Token with `repo` scope
 
-This project should always be run inside a virtual environment to ensure dependency isolation and avoid conflicts with system packages.
+## Installation 
 
-### Setup with uv (Recommended)
+1. **Clone the repository:**
+   ```bash
+   git clone https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github.git
+   cd gitlab-mirror-to-github
+   ```
 
-```bash
-# Install dependencies and create virtual environment
-uv sync
+2. **Install dependencies:**
+   ```bash
+   pip install -e .
+   ```
 
-# Activate the virtual environment (if needed manually)
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-```
+   Or with development dependencies:
+   ```bash
+   pip install -e ".[dev]"
+   ```
 
-### Alternative: Traditional venv Setup
+3. **Set up environment variables:**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your tokens
+   ```
 
-```bash
-# Create virtual environment
-python -m venv venv
+## Usage / Quick Start 
 
-# Activate it
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+1. **Configure your tokens** in `.env`:
+   ```
+   GITLAB_TOKEN=your_gitlab_token_here
+   GITHUB_TOKEN=your_github_token_here
+   GITLAB_URL=https://gitlab.com
+   GITHUB_URL=https://github.com
+   ```
 
-# Install in development mode
-pip install -e .
-```
+2. **Run the CLI:**
+   ```bash
+   mirror-manager
+   ```
 
-## Configuration
+3. **Available modes:**
+   ```bash
+   # Interactive mirror setup (default)
+   mirror-manager
 
-### Required Environment Variables
+   # Read-only mode - preview without changes
+   mirror-manager --read-only
 
-Set these environment variables before running the tool:
+   # Sync existing mirrors
+   mirror-manager --sync
 
-```bash
-# Required
-export GITLAB_TOKEN="your_gitlab_personal_token"
-export GITHUB_TOKEN="your_github_personal_token"
+   # Force refresh GitLab cache
+   mirror-manager --refresh
+   ```
 
-# Optional (with defaults)
-export GITHUB_USER="user4302"  # Your GitHub username
-export GITLAB_GROUP_ID="12345678"  # Your GitLab Group ID
-```
-
-### Getting Your Tokens
-
-**GitLab Token:**
-1. Go to GitLab → User Settings → Access Tokens
-2. Create a personal access token with `api` scope
-3. Copy the token
-
-**GitHub Token:**
-1. Go to GitHub → Settings → Developer settings → Personal access tokens
-2. Generate new token with `repo` scope
-3. Copy the token
-
-**GitLab Group ID:**
-1. Go to your GitLab group page
-2. The Group ID is in the URL: `https://gitlab.com/groups/your-group/-/group_members`
-3. Or use the GitLab API to find it
-
-## Usage
-
-### Basic Usage
-
-```bash
-# With uv (recommended)
-uv run mirror-manager
-
-# Or with activated venv
-mirror-manager
-
-# Or directly with python
-python -m gitlab_mirror.cli
-```
-
-### Sync Mode - Force Mirror Updates
-
-If your mirrors are not syncing existing content automatically, you can trigger manual sync:
-
-```bash
-# With uv (recommended)
-uv run mirror-manager --sync
-# or short form:
-uv run mirror-manager -s
-
-# Or with activated venv
-mirror-manager --sync
-```
-
-This mode:
-- Shows only projects that are already mirrored
-- Allows you to select which mirrors to sync
-- Forces immediate sync of existing content to GitHub
-- Useful when GitLab doesn't auto-refresh or when you need to push existing commits
-
-### Interactive Workflow
-
-1. **Run the tool** - It will list all projects in your GitLab group with numbered options
-2. **Select projects** - Choose multiple projects using comma-separated input:
-   - Individual numbers: `1,3,5`
-   - Ranges: `1-4`
-   - Mixed: `1,3,5-7`
-   - Press Enter to exit
-3. **Confirm batch processing** - The tool asks for confirmation before processing multiple projects
-4. **Automatic setup** - For each selected project, the tool will:
-   - Create the GitHub repository (if needed)
-   - Enable GitLab push mirror
-   - Add local `github` remote (if in a git directory)
-   - Update the registry
-
-### 2-Way Workflow
-
-If you run the script inside your local project directory, it will automatically add the `github` remote, enabling:
-
-```bash
-# Pull from GitHub
-git pull github main
-
-# Push to both GitLab and GitHub
-git push origin main  # Pushes to GitLab (auto-mirrored to GitHub)
-git push github main  # Direct push to GitHub
-```
-
-## Project Structure
+## Project Structure 
 
 ```
 gitlab-mirror-to-github/
-├── gitlab_mirror/        # Main package
-│   ├── __init__.py
-│   ├── cli.py            # CLI entry point
-│   ├── config.py         # Configuration management
-│   └── manager.py        # Core mirroring logic
-├── tests/                # Test suite
-│   ├── __init__.py
-│   └── test_config.py
-├── pyproject.toml        # Project configuration and dependencies
-├── uv.lock              # Dependency lock file (uv)
-├── README.md            # This file
-├── .gitignore           # Git ignore file
-├── agents.md            # Project AI constitution
-├── .env.example         # Environment variables template
-└── .cache/mirror_registry.json  # Runtime state (auto-generated)
+|-- gitlab_mirror/           # Main package
+|   |-- __init__.py
+|   |-- cli.py              # Command-line interface
+|   |-- config.py           # Configuration management
+|   |-- manager.py          # Main MirrorManager class
+|   |-- client_manager.py   # API client management
+|   |-- project_service.py  # GitLab project operations
+|   |-- github_service.py   # GitHub repository operations
+|   |-- mirror_service.py   # Mirror setup and sync
+|   |-- registry.py         # JSON registry management
+|   |-- local_operations.py # Local git operations
+|-- tests/                  # Test suite
+|   |-- __init__.py
+|   |-- test_config.py
+|-- .env.example           # Environment template
+|-- .gitignore
+|-- pyproject.toml         # Project configuration
+`-- README.md
 ```
 
-## Registry File
+## Configuration 
 
-The tool maintains `.cache/mirror_registry.json` to track:
+The tool uses environment variables for configuration:
 
-- Which projects are already mirrored
-- GitLab project IDs
-- GitHub repository URLs
-- Setup timestamps
+### Required Environment Variables
+- `GITLAB_TOKEN` - GitLab Personal Access Token
+- `GITHUB_TOKEN` - GitHub Personal Access Token
 
-This allows safe re-running without duplicating work.
+### Optional Environment Variables
+- `GITLAB_URL` - GitLab instance URL (default: https://gitlab.com)
+- `GITHUB_URL` - GitHub instance URL (default: https://github.com)
+- `GITLAB_GROUP` - GitLab group to mirror from (default: auto-detect)
 
-## Error Handling
+### Token Permissions
+**GitLab Token Requirements:**
+- `api` scope - Full API access
 
-The tool includes comprehensive error handling for:
+**GitHub Token Requirements:**
+- `repo` scope - Full repository access
 
-- Invalid or expired tokens
-- Network connectivity issues
-- API rate limits
-- Missing permissions
-- Corrupted registry files
+## Development / Running Locally 
 
-## Security Best Practices
+1. **Set up development environment:**
+   ```bash
+   # Clone and install
+   git clone https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github.git
+   cd gitlab-mirror-to-github
+   pip install -e ".[dev]"
+   ```
 
-- **Never hardcode tokens** - Always use environment variables
-- **Token scope minimization** - Only grant necessary permissions
-- **Registry file** - Contains no sensitive information, only project metadata
-- **Local git config** - Uses HTTPS URLs with embedded tokens for mirrors
+2. **Run tests:**
+   ```bash
+   pytest
+   ```
 
-## Troubleshooting
+3. **Code formatting:**
+   ```bash
+   black gitlab_mirror/
+   ```
 
-### Common Issues
+4. **Linting:**
+   ```bash
+   flake8 gitlab_mirror/
+   ```
 
-**"Error initializing API clients"**
-- Check your tokens are correct and not expired
-- Verify network connectivity
-- Ensure tokens have required permissions
+5. **Type checking:**
+   ```bash
+   mypy gitlab_mirror/
+   ```
 
-**"No projects found"**
-- Verify your GitLab Group ID is correct
-- Check if the group exists and you have access
-- Ensure your GitLab token has `api` scope
+## Testing 
 
-**"Error creating GitHub repo"**
-- Check GitHub token has `repo` scope
-- Verify repo name doesn't conflict with existing repos
-- Check GitHub API rate limits
-
-**"Mirror already exists"**
-- This is normal - the tool detects existing mirrors
-- You can choose to re-configure if needed
-
-**"Mirror not syncing existing content"**
-- GitLab mirrors only sync NEW commits after setup
-- Use sync mode: `uv run mirror-manager --sync`
-- Or push any commit to trigger automatic sync
-- The sync mode forces immediate push of existing content
-
-### Debug Mode
-
-For detailed error information, run with verbose mode:
-
+Run the test suite:
 ```bash
-# With uv (recommended)
-uv run mirror-manager -v
+# Run all tests
+pytest
 
-# Or with Python verbose mode
-uv run python -v -m gitlab_mirror.cli
+# Run with coverage
+pytest --cov=gitlab_mirror
+
+# Run specific test file
+pytest tests/test_config.py
 ```
 
-## Development
+## Building for Production 
 
-### Code Style
+1. **Build the package:**
+   ```bash
+   python -m build
+   ```
 
-Follows Python PEP 8 guidelines with:
-- Clear function and variable names
-- Comprehensive docstrings
-- Proper error handling
-- Type hints where applicable
+2. **Install from wheel:**
+   ```bash
+   pip install dist/gitlab_mirror_to_github-1.0.0-py3-none-any.whl
+   ```
 
-### Contributing
+## Deployment 
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+The tool is distributed as a Python package. Deploy by:
 
-## License
+1. **Installing from PyPI** (when published):
+   ```bash
+   pip install gitlab-mirror-to-github
+   ```
 
-This project is open source. Feel free to modify and distribute according to your needs.
+2. **Using the entry point:**
+   ```bash
+   mirror-manager
+   ```
 
-## Support
+## Contributing 
 
-For issues and questions:
-1. Check the troubleshooting section
-2. Verify your configuration
-3. Review the error messages carefully
-4. Create an issue with detailed information about your setup and the problem
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+For questions, bugs, features, or security, open an issue on GitLab: https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github/-/issues
+
+## License 
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+
+## Support & Contact 
+
+For questions, bugs, features, or security, open an issue on GitLab: https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github/-/issues
+
+No email or direct support.

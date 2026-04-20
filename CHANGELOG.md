@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1]
+
+### Added
+- Comprehensive code documentation across all gitlab_mirror package files
+- Detailed class-level docstrings explaining purpose, attributes, and architecture
+- Enhanced method docstrings with proper Args/Returns documentation following PEP 257
+- Inline comments explaining complex logic, error handling, and design decisions
+- Package initialization documentation with usage examples and public API exports
+- Comprehensive documentation with README.md, CONTRIBUTING.md, and SECURITY.md
+- Professional badges and shields for project metadata
+- Detailed installation and usage instructions
+- Development guidelines and code style documentation
+
+### Changed
+- Improved code maintainability with thorough documentation coverage
+- Enhanced developer experience with clear API documentation
+- Documented CLI patterns, API integration, caching logic, and retry mechanisms
+- Updated project documentation for better user experience
+- Enhanced README with complete feature descriptions and examples
+
 ## [1.4.0]
 
 ### Changed
