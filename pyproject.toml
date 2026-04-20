@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gitlab-mirror-to-github"
+version = "1.0.0"
+description = "A Python CLI tool for managing GitLab to GitHub repository mirroring"
+authors = [{name = "user4302"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "python-gitlab>=4.0.0",
+    "PyGithub>=2.0.0",
+    "console-menu>=0.8.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "flake8",
+    "mypy",
+    "pytest",
+    "pytest-cov",
+]
+
+[project.scripts]
+mirror-manager = "gitlab_mirror.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gitlab_mirror"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
