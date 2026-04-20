@@ -26,6 +26,10 @@ class MirrorManager:
         self._init_clients()
         self._ensure_cache_dir()
     
+    def _sanitize_repo_name(self, name):
+        """Sanitize repository name by replacing spaces with hyphens for GitHub compatibility."""
+        return name.replace(' ', '-')
+    
     def _ensure_cache_dir(self):
         """Ensure cache directory exists."""
         cache_dir = os.path.dirname(self.cache_file)
@@ -417,7 +421,7 @@ class MirrorManager:
                             print(f"   GitHub URL: {registry[p_name].get('github_url', 'Unknown')}")
                         
                         # Show current and ask for custom name
-                        default_name = p_name
+                        default_name = self._sanitize_repo_name(p_name)
                         custom_name = input(f"   GitHub repo name [{default_name}]: ").strip()
                         final_name = custom_name if custom_name else default_name
                         
@@ -442,7 +446,7 @@ class MirrorManager:
                                 continue
                         
                         # Ask for custom GitHub repo name
-                        default_name = p_name
+                        default_name = self._sanitize_repo_name(p_name)
                         custom_name = input(f"\n GitHub repo name for '{p_name}' [{default_name}]: ").strip()
                         github_repo_name = custom_name if custom_name else default_name
                         
