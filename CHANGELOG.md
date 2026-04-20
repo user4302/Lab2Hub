@@ -5,12 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.4.0]
 
 ### Changed
-- Enhanced CLI output with emojis for better visual feedback and user experience
+- Modularized manager.py from 659 to 359 lines using dependency injection pattern
+- Extracted 6 focused service classes for better maintainability and testability
+- Enhanced code organization following Single Responsibility Principle
+- Added comprehensive unit test coverage with 29 new tests (100% pass rate)
+- Improved CLI output with emojis for better visual feedback and user experience
 - Added contextual emojis to different operation types (sync, success, error, info, warnings)
 - Fixed character encoding issues in sync mode output messages
+
+### Added
+- client_manager.py for API client initialization and connection management
+- project_service.py for GitLab project fetching and caching operations
+- github_service.py for GitHub repository creation and management
+- mirror_service.py for core mirroring logic and synchronization
+- registry.py for mirror registry persistence with JSON storage
+- local_operations.py for local git repository remote management
+- Comprehensive test suite with test_registry.py and test_local_operations.py
 
 ## [1.3.0]
 
