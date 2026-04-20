@@ -5,9 +5,10 @@ A complete, interactive Python CLI tool for managing GitLab to GitHub repository
 ## Features
 
 - 🔍 **Project Discovery** - Automatically discovers all projects in your GitLab group
-- � **Batch Selection** - Select multiple projects using comma-separated input (e.g., "1,2,3" or "1-3")
-- � **One-Click Mirroring** - Creates GitHub repos and sets up GitLab push mirrors
+- 📝 **Batch Selection** - Select multiple projects using comma-separated input (e.g., "1,2,3" or "1-3")
+- 🔄 **One-Click Mirroring** - Creates GitHub repos and sets up GitLab push mirrors
 - 🔄 **2-Way Sync** - Configures both push mirror and local git remote for bidirectional workflow
+- 🔁 **Manual Sync Trigger** - Force immediate sync of existing mirrors to push existing content
 - 💾 **State Persistence** - JSON registry remembers which projects are already mirrored
 - 🎯 **Interactive Interface** - User-friendly console menu with status indicators
 - 🛡️ **Safe Re-running** - Won't duplicate existing mirrors or configurations
@@ -67,6 +68,22 @@ export GITLAB_GROUP_ID="12345678"  # Your GitLab Group ID
 python mirror_manager.py
 ```
 
+### Sync Mode - Force Mirror Updates
+
+If your mirrors are not syncing existing content automatically, you can trigger manual sync:
+
+```bash
+python mirror_manager.py --sync
+# or short form:
+python mirror_manager.py -s
+```
+
+This mode:
+- Shows only projects that are already mirrored
+- Allows you to select which mirrors to sync
+- Forces immediate sync of existing content to GitHub
+- Useful when GitLab doesn't auto-refresh or when you need to push existing commits
+
 ### Interactive Workflow
 
 1. **Run the tool** - It will list all projects in your GitLab group with numbered options
@@ -104,12 +121,12 @@ gitlab-mirror-to-github/
 ├── README.md             # This file
 ├── .gitignore            # Git ignore file
 ├── agents.md             # Project AI constitution
-└── mirror_registry.json  # Runtime state (auto-generated)
+└── .cache/mirror_registry.json  # Runtime state (auto-generated)
 ```
 
 ## Registry File
 
-The tool maintains `mirror_registry.json` to track:
+The tool maintains `.cache/mirror_registry.json` to track:
 
 - Which projects are already mirrored
 - GitLab project IDs
@@ -157,6 +174,12 @@ The tool includes comprehensive error handling for:
 **"Mirror already exists"**
 - This is normal - the tool detects existing mirrors
 - You can choose to re-configure if needed
+
+**"Mirror not syncing existing content"**
+- GitLab mirrors only sync NEW commits after setup
+- Use sync mode: `python mirror_manager.py --sync`
+- Or push any commit to trigger automatic sync
+- The sync mode forces immediate push of existing content
 
 ### Debug Mode
 

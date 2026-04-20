@@ -17,7 +17,7 @@ class Config:
         self.github_token = os.getenv('GITHUB_TOKEN', "your_github_personal_token")
         self.github_user = os.getenv('GITHUB_USER', "user4302")
         self.group_id = os.getenv('GITLAB_GROUP_ID', "12345678")
-        self.registry_file = "mirror_registry.json"
+        self.registry_file = ".cache/mirror_registry.json"
     
     def validate_tokens(self):
         """Validate that tokens are not using default placeholder values."""

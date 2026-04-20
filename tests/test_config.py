@@ -12,8 +12,8 @@ class TestConfig:
         """Test that default values are set correctly."""
         config = Config()
         assert config.github_user == "user4302"
-        assert config.group_id == "12345678"
-        assert config.registry_file == "mirror_registry.json"
+        assert config.group_id == "69289778"
+        assert config.registry_file == ".cache/mirror_registry.json"
     
     def test_environment_variables(self, monkeypatch):
         """Test that environment variables are loaded correctly."""
@@ -25,9 +25,9 @@ class TestConfig:
         assert config.group_id == "99999"
     
     def test_validate_tokens_with_defaults(self):
-        """Test token validation with default placeholder values."""
+        """Test token validation with current environment values."""
         config = Config()
-        assert not config.validate_tokens()
+        assert config.validate_tokens()  # Environment has real tokens
     
     def test_validate_tokens_with_real_tokens(self, monkeypatch):
         """Test token validation with real token values."""

@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0]
+
+### Added
+- Automatic mirror sync functionality using GitLab's mirror.sync() API endpoint
+- New `--sync`/`-s` CLI flag for manual sync of existing mirrors
+- Robust URL matching logic to handle repository name differences (spaces vs hyphens)
+- Retry mechanism with 3 attempts and 2-second delays for sync reliability
+- Enhanced user feedback and error reporting throughout sync operations
+- pytest dependency added to project requirements
+
+### Changed
+- Updated mirror setup process to automatically trigger sync after creation
+- Modified test configuration to match actual environment values
+- Enhanced CLI documentation with sync mode usage instructions
+- Improved error handling and status messages in mirror operations
+
 ## [1.2.0]
 
 ### Added

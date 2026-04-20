@@ -6,18 +6,28 @@ from .manager import MirrorManager
 
 
 def main():
-    """Main entry point for the application."""
+    """Main entry point for the application.
+    
+    Supports multiple operation modes:
+    - Default: Interactive mirror setup mode
+    - --read-only/-r: View projects without making changes
+    - --refresh/-f: Force refresh GitLab project cache
+    - --sync/-s: Trigger sync for existing mirrors
+    """
     print("GitLab to GitHub Mirror Manager")
     print("=" * 40)
     
-    # Check for flags
+    # Parse command line flags
     read_only = "--read-only" in sys.argv or "-r" in sys.argv
     refresh_cache = "--refresh" in sys.argv or "-f" in sys.argv
+    sync_mode = "--sync" in sys.argv or "-s" in sys.argv
     
     if read_only:
         print(" READ-ONLY MODE: Will fetch data but not make changes")
     if refresh_cache:
         print(" CACHE REFRESH: Will force refresh GitLab data")
+    if sync_mode:
+        print(" SYNC MODE: Will trigger sync for existing mirrors")
     print("=" * 40)
     
     # Initialize configuration
@@ -35,7 +45,10 @@ def main():
     
     try:
         manager = MirrorManager(config, read_only=read_only)
-        manager.run_cli(force_refresh=refresh_cache)
+        if sync_mode:
+            manager.run_sync_mode(force_refresh=refresh_cache)
+        else:
+            manager.run_cli(force_refresh=refresh_cache)
     except Exception as e:
         print(f" Fatal error: {e}")
         sys.exit(1)

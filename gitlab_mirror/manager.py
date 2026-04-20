@@ -229,8 +229,81 @@ class MirrorManager:
                 print(f"✅ Created GitHub repo: {project_name}")
                 return repo
             except Exception as e:
-                print(f"❌ Error creating GitHub repo {project_name}: {e}")
+                print(f" Error creating GitHub repo {project_name}: {e}")
                 return None
+    
+    def trigger_mirror_sync(self, project_name, project_id, max_retries=3):
+        """Trigger an immediate sync of the GitLab push mirror.
+        
+        Uses GitLab's mirror.sync() API endpoint to force immediate push of
+        existing content to GitHub. Handles URL matching differences and includes
+        retry logic for timing issues.
+        
+        Args:
+            project_name: GitLab project name
+            project_id: GitLab project ID  
+            max_retries: Number of retry attempts (default: 3)
+            
+        Returns:
+            bool: True if sync was triggered successfully, False otherwise
+        """
+        import time
+        
+        for attempt in range(max_retries):
+            try:
+                gl_project = self.gl.projects.get(project_id)
+                
+                # Get the correct GitHub repo name from registry
+                registry = self.load_registry()
+                github_repo_name = project_name  # default fallback
+                if project_name in registry:
+                    github_repo_name = registry[project_name].get('github_repo_name', project_name)
+                
+                mirror_url = self.config.mirror_url_template.format(
+                    token=self.config.github_token,
+                    project=github_repo_name
+                )
+                
+                # Find the mirror and trigger sync
+                existing_mirrors = gl_project.remote_mirrors.list()
+                
+                for mirror in existing_mirrors:
+                    # Try exact match first
+                    if mirror.url == mirror_url:
+                        print(f" Triggering mirror sync for {project_name}...")
+                        mirror.sync()
+                        print(f" Mirror sync triggered for {project_name}")
+                        print(f"   Existing content should now sync to GitHub")
+                        return True
+                    # Try partial match - check if github repo name is in the URL
+                    elif github_repo_name in mirror.url and "github.com" in mirror.url:
+                        print(f" Triggering mirror sync for {project_name}...")
+                        mirror.sync()
+                        print(f" Mirror sync triggered for {project_name}")
+                        print(f"   Existing content should now sync to GitHub")
+                        return True
+                    # Try another partial match - extract repo name from mirror URL
+                    elif mirror.url.endswith(f"/{github_repo_name}.git"):
+                        print(f" Triggering mirror sync for {project_name}...")
+                        mirror.sync()
+                        print(f" Mirror sync triggered for {project_name}")
+                        print(f"   Existing content should now sync to GitHub")
+                        return True
+                
+                if attempt < max_retries - 1:
+                    print(f" No mirror found yet, retrying in 2 seconds... (attempt {attempt + 1}/{max_retries})")
+                    time.sleep(2)
+                else:
+                    print(f" No mirror found to sync for {project_name}")
+                
+            except Exception as e:
+                if attempt < max_retries - 1:
+                    print(f" Error triggering sync, retrying in 2 seconds...: {e}")
+                    time.sleep(2)
+                else:
+                    print(f" Error triggering mirror sync for {project_name}: {e}")
+        
+        return False
     
     def setup_gitlab_mirror(self, project_name, project_id):
         """Setup GitLab push mirror for the project."""
@@ -245,7 +318,16 @@ class MirrorManager:
             existing_mirrors = gl_project.remote_mirrors.list()
             for mirror in existing_mirrors:
                 if mirror.url == mirror_url:
-                    print(f"⚠️ Mirror already exists for {project_name}")
+                    print(f" Mirror already exists for {project_name}")
+                    print(f" Triggering sync for existing mirror...")
+                    # Trigger sync to ensure existing content is pushed
+                    sync_success = self.trigger_mirror_sync(project_name, project_id)
+                    if sync_success:
+                        print(f" Existing mirror sync triggered successfully")
+                        print(f"   Existing content should now appear on GitHub")
+                    else:
+                        print(f" Existing mirror sync failed")
+                        print(f"   Try manual sync or push a new commit to trigger")
                     return True
             
             # Create new mirror
@@ -253,15 +335,22 @@ class MirrorManager:
                 'url': mirror_url, 
                 'enabled': True
             })
-            print(f"✅ GitLab Push Mirror enabled for {project_name}")
-            print(f"� Note: GitLab mirrors only sync NEW commits after setup")
-            print(f"   Existing content will sync when new commits are pushed to GitLab")
-            print(f"   To sync existing content now, push any commit to GitLab")
+            print(f" GitLab Push Mirror enabled for {project_name}")
+            
+            # Trigger sync immediately to push existing content
+            print(f" Triggering initial sync to push existing content...")
+            sync_success = self.trigger_mirror_sync(project_name, project_id)
+            if sync_success:
+                print(f" Initial mirror sync triggered successfully")
+                print(f"   Existing content should now appear on GitHub")
+            else:
+                print(f" Note: Mirror created but sync failed")
+                print(f"   Existing content will sync when new commits are pushed to GitLab")
             
             return True
             
         except Exception as e:
-            print(f"❌ Error setting up GitLab mirror for {project_name}: {e}")
+            print(f" Error setting up GitLab mirror for {project_name}: {e}")
             return False
     
         
@@ -316,6 +405,108 @@ class MirrorManager:
         
         print(f"✅ Successfully completed mirror setup for {project_name}")
         return True
+    
+    def run_sync_mode(self, force_refresh=False):
+        """Run interactive sync mode for existing mirrored projects.
+        
+        Provides a dedicated interface to select and trigger sync for existing
+        mirrors. Shows only projects that are already mirrored and allows
+        batch selection for immediate sync operations.
+        
+        Args:
+            force_refresh: Whether to force refresh GitLab project cache
+        """
+        print("\n" + "=" * 50)
+        print("SYNC MODE - Trigger Mirror Updates")
+        print("=" * 50)
+        print("This mode allows you to trigger sync for existing mirrors")
+        print("to push existing content to GitHub immediately.\n")
+        
+        while True:
+            try:
+                projects = self.get_gitlab_projects(force_refresh=force_refresh)
+                force_refresh = False  # Reset after first call
+                
+                if not projects:
+                    print(" No projects found or failed to fetch projects.")
+                    return
+                
+                registry = self.load_registry()
+                mirrored_projects = [p for p in projects if p.name in registry]
+                
+                if not mirrored_projects:
+                    print(" No mirrored projects found. You need to set up mirrors first.")
+                    return
+                
+                # Create numbered options for mirrored projects only
+                options = []
+                project_map = {}
+                
+                for p in mirrored_projects:
+                    display_name = getattr(p, 'full_path', p.name)
+                    option_text = f"{display_name}"
+                    options.append(option_text)
+                    project_map[option_text] = (p.name, p.id)
+                
+                menu_title = "Select mirrored projects to SYNC (enter numbers separated by commas)"
+                
+                # Display numbered list
+                print(f"\n{menu_title}")
+                print("=" * len(menu_title))
+                for i, option in enumerate(options, 1):
+                    p_name, p_id = project_map[option]
+                    github_info = registry[p_name]
+                    github_url = github_info.get('github_url', 'Unknown')
+                    print(f"{i:2d}. {option} -> {github_url}")
+                print("\nEnter selection (comma-separated), or press Enter to exit:")
+                
+                user_input = input("> ").strip()
+                
+                if not user_input:
+                    print(" Goodbye!")
+                    break
+                
+                selected_indices = self._parse_multiple_selections(user_input, len(options))
+                
+                if not selected_indices:
+                    print(" Invalid selection. Please try again.")
+                    input("Press Enter to continue...")
+                    continue
+                
+                selected_projects = []
+                for option_index in selected_indices:
+                    selected_label = options[option_index]
+                    p_name, p_id = project_map[selected_label]
+                    selected_projects.append((p_name, p_id))
+                
+                print(f"\n Selected {len(selected_projects)} project(s) for sync:")
+                for p_name, p_id in selected_projects:
+                    github_info = registry[p_name]
+                    github_url = github_info.get('github_url', 'Unknown')
+                    print(f"  - {p_name} -> {github_url}")
+                
+                confirm = input(f"\n Trigger sync for all {len(selected_projects)} selected projects? (Y/n): ").strip().lower()
+                if confirm == 'n':
+                    input("\nPress Enter to return to menu...")
+                    continue
+                
+                # Process each selected project
+                for p_name, p_id in selected_projects:
+                    print(f"\n Syncing {p_name}...")
+                    success = self.trigger_mirror_sync(p_name, p_id)
+                    if success:
+                        print(f"â Sync triggered successfully for {p_name}")
+                    else:
+                        print(f"â Sync failed for {p_name}")
+                
+                input("\nPress Enter to continue...")
+                
+            except KeyboardInterrupt:
+                print("\n Goodbye!")
+                break
+            except Exception as e:
+                print(f" Unexpected error: {e}")
+                input("\nPress Enter to continue or Ctrl+C to exit...")
     
     def _parse_multiple_selections(self, user_input, max_options):
         """Parse comma-separated or range-based selections."""
