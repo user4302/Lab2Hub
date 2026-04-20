@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Enhanced CLI output with emojis for better visual feedback and user experience
+- Added contextual emojis to different operation types (sync, success, error, info, warnings)
+- Fixed character encoding issues in sync mode output messages
+
 ## [1.3.0]
 
 ### Added

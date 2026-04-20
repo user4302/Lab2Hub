@@ -220,7 +220,7 @@ class MirrorManager:
             return repo
         except:
             try:
-                print(f"Creating GitHub repo: {project_name}...")
+                print(f"🔨 Creating GitHub repo: {project_name}...")
                 repo = self.gh_user.create_repo(
                     project_name, 
                     private=False,
@@ -229,7 +229,7 @@ class MirrorManager:
                 print(f"✅ Created GitHub repo: {project_name}")
                 return repo
             except Exception as e:
-                print(f" Error creating GitHub repo {project_name}: {e}")
+                print(f"❌ Error creating GitHub repo {project_name}: {e}")
                 return None
     
     def trigger_mirror_sync(self, project_name, project_id, max_retries=3):
@@ -270,24 +270,24 @@ class MirrorManager:
                 for mirror in existing_mirrors:
                     # Try exact match first
                     if mirror.url == mirror_url:
-                        print(f" Triggering mirror sync for {project_name}...")
+                        print(f"🔄 Triggering mirror sync for {project_name}...")
                         mirror.sync()
-                        print(f" Mirror sync triggered for {project_name}")
-                        print(f"   Existing content should now sync to GitHub")
+                        print(f"✅ Mirror sync triggered for {project_name}")
+                        print(f"   📦 Existing content should now sync to GitHub")
                         return True
                     # Try partial match - check if github repo name is in the URL
                     elif github_repo_name in mirror.url and "github.com" in mirror.url:
-                        print(f" Triggering mirror sync for {project_name}...")
+                        print(f"🔄 Triggering mirror sync for {project_name}...")
                         mirror.sync()
-                        print(f" Mirror sync triggered for {project_name}")
-                        print(f"   Existing content should now sync to GitHub")
+                        print(f"✅ Mirror sync triggered for {project_name}")
+                        print(f"   📦 Existing content should now sync to GitHub")
                         return True
                     # Try another partial match - extract repo name from mirror URL
                     elif mirror.url.endswith(f"/{github_repo_name}.git"):
-                        print(f" Triggering mirror sync for {project_name}...")
+                        print(f"🔄 Triggering mirror sync for {project_name}...")
                         mirror.sync()
-                        print(f" Mirror sync triggered for {project_name}")
-                        print(f"   Existing content should now sync to GitHub")
+                        print(f"✅ Mirror sync triggered for {project_name}")
+                        print(f"   📦 Existing content should now sync to GitHub")
                         return True
                 
                 if attempt < max_retries - 1:
@@ -318,16 +318,16 @@ class MirrorManager:
             existing_mirrors = gl_project.remote_mirrors.list()
             for mirror in existing_mirrors:
                 if mirror.url == mirror_url:
-                    print(f" Mirror already exists for {project_name}")
-                    print(f" Triggering sync for existing mirror...")
+                    print(f"ℹ️ Mirror already exists for {project_name}")
+                    print(f"🔄 Triggering sync for existing mirror...")
                     # Trigger sync to ensure existing content is pushed
                     sync_success = self.trigger_mirror_sync(project_name, project_id)
                     if sync_success:
-                        print(f" Existing mirror sync triggered successfully")
-                        print(f"   Existing content should now appear on GitHub")
+                        print(f"✅ Existing mirror sync triggered successfully")
+                        print(f"   📦 Existing content should now appear on GitHub")
                     else:
-                        print(f" Existing mirror sync failed")
-                        print(f"   Try manual sync or push a new commit to trigger")
+                        print(f"❌ Existing mirror sync failed")
+                        print(f"   💡 Try manual sync or push a new commit to trigger")
                     return True
             
             # Create new mirror
@@ -335,22 +335,22 @@ class MirrorManager:
                 'url': mirror_url, 
                 'enabled': True
             })
-            print(f" GitLab Push Mirror enabled for {project_name}")
+            print(f"✅ GitLab Push Mirror enabled for {project_name}")
             
             # Trigger sync immediately to push existing content
-            print(f" Triggering initial sync to push existing content...")
+            print(f"🔄 Triggering initial sync to push existing content...")
             sync_success = self.trigger_mirror_sync(project_name, project_id)
             if sync_success:
-                print(f" Initial mirror sync triggered successfully")
-                print(f"   Existing content should now appear on GitHub")
+                print(f"✅ Initial mirror sync triggered successfully")
+                print(f"   📦 Existing content should now appear on GitHub")
             else:
-                print(f" Note: Mirror created but sync failed")
-                print(f"   Existing content will sync when new commits are pushed to GitLab")
+                print(f"⚠️ Note: Mirror created but sync failed")
+                print(f"   ⏳ Existing content will sync when new commits are pushed to GitLab")
             
             return True
             
         except Exception as e:
-            print(f" Error setting up GitLab mirror for {project_name}: {e}")
+            print(f"❌ Error setting up GitLab mirror for {project_name}: {e}")
             return False
     
         
@@ -492,12 +492,12 @@ class MirrorManager:
                 
                 # Process each selected project
                 for p_name, p_id in selected_projects:
-                    print(f"\n Syncing {p_name}...")
+                    print(f"\n🔄 Syncing {p_name}...")
                     success = self.trigger_mirror_sync(p_name, p_id)
                     if success:
-                        print(f"â Sync triggered successfully for {p_name}")
+                        print(f"✅ Sync triggered successfully for {p_name}")
                     else:
-                        print(f"â Sync failed for {p_name}")
+                        print(f"❌ Sync failed for {p_name}")
                 
                 input("\nPress Enter to continue...")
                 
