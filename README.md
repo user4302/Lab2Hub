@@ -5,7 +5,8 @@ A complete, interactive Python CLI tool for managing GitLab to GitHub repository
 ## Features
 
 - 🔍 **Project Discovery** - Automatically discovers all projects in your GitLab group
-- 🚀 **One-Click Mirroring** - Creates GitHub repos and sets up GitLab push mirrors
+- � **Batch Selection** - Select multiple projects using comma-separated input (e.g., "1,2,3" or "1-3")
+- � **One-Click Mirroring** - Creates GitHub repos and sets up GitLab push mirrors
 - 🔄 **2-Way Sync** - Configures both push mirror and local git remote for bidirectional workflow
 - 💾 **State Persistence** - JSON registry remembers which projects are already mirrored
 - 🎯 **Interactive Interface** - User-friendly console menu with status indicators
@@ -68,9 +69,14 @@ python mirror_manager.py
 
 ### Interactive Workflow
 
-1. **Run the tool** - It will list all projects in your GitLab group
-2. **Select a project** - Choose from projects labeled `[NEW]` or `[MIRRORED]`
-3. **Automatic setup** - The tool will:
+1. **Run the tool** - It will list all projects in your GitLab group with numbered options
+2. **Select projects** - Choose multiple projects using comma-separated input:
+   - Individual numbers: `1,3,5`
+   - Ranges: `1-4`
+   - Mixed: `1,3,5-7`
+   - Press Enter to exit
+3. **Confirm batch processing** - The tool asks for confirmation before processing multiple projects
+4. **Automatic setup** - For each selected project, the tool will:
    - Create the GitHub repository (if needed)
    - Enable GitLab push mirror
    - Add local `github` remote (if in a git directory)

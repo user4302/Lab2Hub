@@ -10,11 +10,15 @@ def main():
     print("GitLab to GitHub Mirror Manager")
     print("=" * 40)
     
-    # Check for read-only flag
+    # Check for flags
     read_only = "--read-only" in sys.argv or "-r" in sys.argv
+    refresh_cache = "--refresh" in sys.argv or "-f" in sys.argv
+    
     if read_only:
         print(" READ-ONLY MODE: Will fetch data but not make changes")
-        print("=" * 40)
+    if refresh_cache:
+        print(" CACHE REFRESH: Will force refresh GitLab data")
+    print("=" * 40)
     
     # Initialize configuration
     config = Config()
@@ -31,7 +35,7 @@ def main():
     
     try:
         manager = MirrorManager(config, read_only=read_only)
-        manager.run_cli()
+        manager.run_cli(force_refresh=refresh_cache)
     except Exception as e:
         print(f" Fatal error: {e}")
         sys.exit(1)
