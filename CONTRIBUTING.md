@@ -1,4 +1,4 @@
-# Contributing to GitLab to GitHub Mirror Manager
+# Contributing to Lab2Hub
 
 Thank you for your interest in contributing! This document provides guidelines for contributing to this project.
 
@@ -9,6 +9,7 @@ Thank you for your interest in contributing! This document provides guidelines f
    ```bash
    git clone https://gitlab.com/your-username/gitlab-mirror-to-github.git
    cd gitlab-mirror-to-github
+   # Note: Package will be renamed to lab2hub in future releases
    ```
 3. **Set up development environment:**
    ```bash
@@ -30,13 +31,13 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 ```bash
 # Format code
-black gitlab_mirror/
+black lab2hub/
 
 # Lint code
-flake8 gitlab_mirror/
+flake8 lab2hub/
 
 # Type check
-mypy gitlab_mirror/
+mypy lab2hub/
 ```
 
 ### Testing
@@ -48,7 +49,7 @@ mypy gitlab_mirror/
   ```
 - **Coverage**: Maintain good test coverage
   ```bash
-  pytest --cov=gitlab_mirror
+  pytest --cov=lab2hub
   ```
 
 ### Commit Messages
@@ -101,9 +102,9 @@ For security-related issues:
 ## Project Structure
 
 Key areas for contribution:
-- `gitlab_mirror/cli.py` - Command-line interface
-- `gitlab_mirror/manager.py` - Core business logic
-- `gitlab_mirror/services/` - API integration services
+- `lab2hub/cli.py` - Command-line interface
+- `lab2hub/manager.py` - Core business logic
+- `lab2hub/services/` - API integration services
 - `tests/` - Test suite
 
 ## Questions?

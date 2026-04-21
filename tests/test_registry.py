@@ -4,8 +4,8 @@ import pytest
 import json
 import os
 import tempfile
-from gitlab_mirror.registry import Registry
-from gitlab_mirror.config import Config
+from lab2hub.registry import Registry
+from lab2hub.config import Config
 
 
 class TestRegistry:

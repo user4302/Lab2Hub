@@ -1,5 +1,5 @@
 """
-GitLab to GitHub Mirror Manager
+Lab2Hub - GitLab to GitHub Mirror Manager
 
 A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way synchronization support.
 
@@ -17,7 +17,7 @@ Main Components:
 - Various service classes for API operations
 
 Example Usage:
-    from gitlab_mirror import MirrorManager, main
+    from lab2hub import MirrorManager, main
     
     # Programmatic usage
     manager = MirrorManager()

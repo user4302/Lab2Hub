@@ -1,4 +1,4 @@
-# GitLab to GitHub Mirror Manager
+# Lab2Hub - GitLab to GitHub Mirror Manager
 
 A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way synchronization support. 
 
@@ -74,29 +74,29 @@ A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way 
 
 2. **Run the CLI:**
    ```bash
-   mirror-manager
+   lab2hub
    ```
 
 3. **Available modes:**
    ```bash
    # Interactive mirror setup (default)
-   mirror-manager
+   lab2hub
 
    # Read-only mode - preview without changes
-   mirror-manager --read-only
+   lab2hub --read-only
 
    # Sync existing mirrors
-   mirror-manager --sync
+   lab2hub --sync
 
    # Force refresh GitLab cache
-   mirror-manager --refresh
+   lab2hub --refresh
    ```
 
 ## Project Structure 
 
 ```
-gitlab-mirror-to-github/
-|-- gitlab_mirror/           # Main package
+lab2hub/
+|-- lab2hub/           # Main package
 |   |-- __init__.py
 |   |-- cli.py              # Command-line interface
 |   |-- config.py           # Configuration management
@@ -143,6 +143,7 @@ The tool uses environment variables for configuration:
    # Clone and install
    git clone https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github.git
    cd gitlab-mirror-to-github
+   # Note: Package will be renamed to lab2hub in future releases
    pip install -e ".[dev]"
    ```
 
@@ -174,7 +175,7 @@ Run the test suite:
 pytest
 
 # Run with coverage
-pytest --cov=gitlab_mirror
+pytest --cov=lab2hub
 
 # Run specific test file
 pytest tests/test_config.py
@@ -189,7 +190,7 @@ pytest tests/test_config.py
 
 2. **Install from wheel:**
    ```bash
-   pip install dist/gitlab_mirror_to_github-1.0.0-py3-none-any.whl
+   pip install dist/lab2hub-1.0.0-py3-none-any.whl
    ```
 
 ## Deployment 
@@ -198,12 +199,12 @@ The tool is distributed as a Python package. Deploy by:
 
 1. **Installing from PyPI** (when published):
    ```bash
-   pip install gitlab-mirror-to-github
+   pip install lab2hub
    ```
 
 2. **Using the entry point:**
    ```bash
-   mirror-manager
+   lab2hub
    ```
 
 ## Contributing 

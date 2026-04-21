@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0]
+
+### Changed
+- Renamed project from gitlab-mirror-to-github to lab2hub for better memorability
+- Updated CLI command from mirror-manager to lab2hub
+- Renamed main package directory from gitlab_mirror/ to lab2hub/
+- Updated all import statements and documentation references
+- Updated package name and configuration in pyproject.toml
+
 ## [1.4.1]
 
 ### Added

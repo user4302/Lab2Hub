@@ -4,8 +4,8 @@ import pytest
 import os
 import tempfile
 from unittest.mock import patch, MagicMock
-from gitlab_mirror.local_operations import LocalOperations
-from gitlab_mirror.config import Config
+from lab2hub.local_operations import LocalOperations
+from lab2hub.config import Config
 
 
 class TestLocalOperations:

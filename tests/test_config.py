@@ -2,7 +2,7 @@
 
 import pytest
 import os
-from gitlab_mirror.config import Config
+from lab2hub.config import Config
 
 
 class TestConfig:
