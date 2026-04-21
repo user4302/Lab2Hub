@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lab2hub"
-version = "1.6.0"
+version = "1.6.1"
 description = "A Python CLI tool for managing GitLab to GitHub repository mirroring"
 authors = [{name = "user4302"}]
 license = {text = "MIT"}

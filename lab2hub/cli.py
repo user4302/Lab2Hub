@@ -5,6 +5,41 @@ from .config import Config
 from .core import Lab2Hub
 
 
+def show_help():
+    """Display help information for the CLI."""
+    help_text = """
+GitLab to GitHub Mirror Manager
+
+USAGE:
+    lab2hub [OPTIONS]
+
+DESCRIPTION:
+    A Python CLI tool for managing GitLab to GitHub repository mirroring with 
+    2-way synchronization support.
+
+OPTIONS:
+    --help, -h                  Show this help message
+    --read-only, -r            Preview mode - view projects without making changes
+    --refresh, -f              Force refresh GitLab project cache, bypassing local cache
+    --sync, -s                 Sync mode - trigger immediate sync for existing mirrors
+    --setup-local-remote       Add GitHub remote to current repository for 2-way sync
+
+ENVIRONMENT VARIABLES:
+    GITLAB_TOKEN               GitLab Personal Access Token with api scope
+    GITHUB_TOKEN               GitHub Personal Access Token with repo scope
+
+EXAMPLES:
+    lab2hub                    Run interactive mirror setup
+    lab2hub --read-only        Preview available projects without making changes
+    lab2hub --refresh          Force refresh GitLab project cache
+    lab2hub --sync             Trigger sync for existing mirrors
+    lab2hub --setup-local-remote  Add GitHub remote to current repository
+
+For more information, see the README.md file.
+"""
+    print(help_text.strip())
+
+
 def main():
     """Main entry point for the GitLab to GitHub Mirror Manager CLI.
     
@@ -18,6 +53,7 @@ def main():
     - --refresh/-f: Force refresh GitLab project cache, bypassing local cache
     - --sync/-s: Sync mode - trigger immediate sync for existing mirrors
     - --setup-local-remote: Add GitHub remote to current repository for 2-way sync
+    - --help/-h: Show this help message
     
     Environment Variables Required:
     - GITLAB_TOKEN: GitLab Personal Access Token with api scope
@@ -27,6 +63,11 @@ def main():
     - 0: Success
     - 1: Fatal error (configuration, API, or unexpected exception)
     """
+    # Check for help flag first
+    if "--help" in sys.argv or "-h" in sys.argv:
+        show_help()
+        return
+    
     print("GitLab to GitHub Mirror Manager")
     print("=" * 40)
     

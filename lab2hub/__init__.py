@@ -38,7 +38,7 @@ __license__ = "MIT"
 __description__ = "GitLab to GitHub repository mirroring with 2-way sync"
 
 # Import primary public API components
-from .manager import Lab2Hub
+from .core import Lab2Hub
 from .cli import main
 
 # Define public API for clean imports
