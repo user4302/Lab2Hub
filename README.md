@@ -4,7 +4,7 @@ A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way 
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8+-green.svg)
-![Version](https://img.shields.io/badge/version-1.4.1-orange.svg)
+![Version](https://img.shields.io/badge/version-1.5.1-orange.svg)
 
 ## Features 
 
@@ -38,15 +38,49 @@ A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way 
 - GitLab Personal Access Token with `api` scope
 - GitHub Personal Access Token with `repo` scope
 
-## Installation 
+## Installation
+
+### Quick Install (Recommended)
+
+The easiest way to install and run lab2hub is with uv:
+
+```bash
+# Clone the repository
+git clone https://gitlab.com/user4302_Projects/coding/python/lab2hub.git
+cd lab2hub
+
+# Run directly - uv handles venv creation and dependencies automatically
+uv run lab2hub
+```
+
+That's it! The `uv run lab2hub` command will:
+- Automatically create a virtual environment if needed
+- Install all dependencies
+- Run the lab2hub CLI
+
+### Alternative/Manual Installation
+
+If you prefer to use pip or need more control over the installation:
 
 1. **Clone the repository:**
    ```bash
-   git clone https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github.git
-   cd gitlab-mirror-to-github
+   git clone https://gitlab.com/user4302_Projects/coding/python/lab2hub.git
+   cd lab2hub
    ```
 
-2. **Install dependencies:**
+2. **Create and activate virtual environment:**
+   ```bash
+   # Create virtual environment
+   python -m venv .venv
+   
+   # Activate virtual environment
+   # On Windows:
+   .venv\Scripts\activate
+   # On macOS/Linux:
+   source .venv/bin/activate
+   ```
+
+3. **Install dependencies:**
    ```bash
    pip install -e .
    ```
@@ -56,13 +90,13 @@ A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way 
    pip install -e ".[dev]"
    ```
 
-3. **Set up environment variables:**
+4. **Set up environment variables:**
    ```bash
    cp .env.example .env
    # Edit .env with your tokens
    ```
 
-## Usage / Quick Start 
+## Usage / Quick Start
 
 1. **Configure your tokens** in `.env`:
    ```
@@ -74,22 +108,29 @@ A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way 
 
 2. **Run the CLI:**
    ```bash
+   # With uv (recommended)
+   uv run lab2hub
+   
+   # Or if installed with pip
    lab2hub
    ```
 
 3. **Available modes:**
    ```bash
    # Interactive mirror setup (default)
+   uv run lab2hub
+   
+   # Or if installed with pip
    lab2hub
 
    # Read-only mode - preview without changes
-   lab2hub --read-only
+   uv run lab2hub --read-only
 
    # Sync existing mirrors
-   lab2hub --sync
+   uv run lab2hub --sync
 
    # Force refresh GitLab cache
-   lab2hub --refresh
+   uv run lab2hub --refresh
    ```
 
 ## Project Structure 
@@ -136,14 +177,59 @@ The tool uses environment variables for configuration:
 **GitHub Token Requirements:**
 - `repo` scope - Full repository access
 
-## Development / Running Locally 
+## Development / Running Locally
+
+### With uv (Recommended)
 
 1. **Set up development environment:**
    ```bash
    # Clone and install
-   git clone https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github.git
-   cd gitlab-mirror-to-github
-   # Note: Package will be renamed to lab2hub in future releases
+   git clone https://gitlab.com/user4302_Projects/coding/python/lab2hub.git
+   cd lab2hub
+   
+   # Install with dev dependencies
+   uv sync --dev
+   
+   # Run the CLI
+   uv run lab2hub
+   ```
+
+2. **Run tests:**
+   ```bash
+   uv run pytest
+   ```
+
+3. **Code formatting:**
+   ```bash
+   uv run black gitlab_mirror/
+   ```
+
+4. **Linting:**
+   ```bash
+   uv run flake8 gitlab_mirror/
+   ```
+
+5. **Type checking:**
+   ```bash
+   uv run mypy gitlab_mirror/
+   ```
+
+### With pip (Alternative)
+
+1. **Set up development environment:**
+   ```bash
+   # Clone and create virtual environment
+   git clone https://gitlab.com/user4302_Projects/coding/python/lab2hub.git
+   cd lab2hub
+   python -m venv .venv
+   
+   # Activate virtual environment
+   # On Windows:
+   .venv\Scripts\activate
+   # On macOS/Linux:
+   source .venv/bin/activate
+   
+   # Install with dev dependencies
    pip install -e ".[dev]"
    ```
 
@@ -167,9 +253,21 @@ The tool uses environment variables for configuration:
    mypy gitlab_mirror/
    ```
 
-## Testing 
+## Testing
 
-Run the test suite:
+### With uv (Recommended)
+```bash
+# Run all tests
+uv run pytest
+
+# Run with coverage
+uv run pytest --cov=lab2hub
+
+# Run specific test file
+uv run pytest tests/test_config.py
+```
+
+### With pip (Alternative)
 ```bash
 # Run all tests
 pytest
@@ -181,7 +279,21 @@ pytest --cov=lab2hub
 pytest tests/test_config.py
 ```
 
-## Building for Production 
+## Building for Production
+
+### With uv (Recommended)
+
+1. **Build the package:**
+   ```bash
+   uv build
+   ```
+
+2. **Install from wheel:**
+   ```bash
+   pip install dist/lab2hub-1.5.1-py3-none-any.whl
+   ```
+
+### With pip (Alternative)
 
 1. **Build the package:**
    ```bash
@@ -190,28 +302,50 @@ pytest tests/test_config.py
 
 2. **Install from wheel:**
    ```bash
-   pip install dist/lab2hub-1.0.0-py3-none-any.whl
+   pip install dist/lab2hub-1.5.1-py3-none-any.whl
    ```
 
-## Deployment 
+## Deployment
 
 The tool is distributed as a Python package. Deploy by:
 
-1. **Installing from PyPI** (when published):
-   ```bash
-   pip install lab2hub
-   ```
+### Option 1: Install from PyPI (when published)
+```bash
+pip install lab2hub
+```
 
-2. **Using the entry point:**
-   ```bash
-   lab2hub
-   ```
+### Option 2: Use uv directly from source
+```bash
+git clone https://gitlab.com/user4302_Projects/coding/python/lab2hub.git
+cd lab2hub
+uv run lab2hub
+```
+
+### Option 3: Traditional pip installation
+```bash
+# Clone and create virtual environment
+git clone https://gitlab.com/user4302_Projects/coding/python/lab2hub.git
+cd lab2hub
+python -m venv .venv
+
+# Activate virtual environment
+# On Windows:
+.venv\Scripts\activate
+# On macOS/Linux:
+source .venv/bin/activate
+
+# Install the package
+pip install -e .
+
+# Run the CLI
+lab2hub
+```
 
 ## Contributing 
 
 Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-For questions, bugs, features, or security, open an issue on GitLab: https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github/-/issues
+For questions, bugs, features, or security, open an issue on GitLab: https://gitlab.com/user4302_Projects/coding/python/lab2hub/-/issues
 
 ## License 
 
@@ -221,6 +355,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Support & Contact 
 
-For questions, bugs, features, or security, open an issue on GitLab: https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github/-/issues
+For questions, bugs, features, or security, open an issue on GitLab: https://gitlab.com/user4302_Projects/coding/python/lab2hub/-/issues
 
 No email or direct support.

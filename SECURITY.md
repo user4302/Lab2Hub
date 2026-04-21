@@ -15,7 +15,7 @@ For security-related issues, please follow these guidelines:
 **Do not open public issues** for security vulnerabilities.
 
 Instead, report security issues privately:
-1. **Create a private issue** on GitLab: https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github/-/issues
+1. **Create a private issue** on GitLab: https://gitlab.com/user4302_Projects/coding/python/lab2hub/-/issues
 2. **Add the "Security" label** to the issue
 3. **Provide detailed information** about the vulnerability
 4. **Wait for confirmation** before disclosing publicly

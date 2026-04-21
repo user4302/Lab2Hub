@@ -7,8 +7,8 @@ Thank you for your interest in contributing! This document provides guidelines f
 1. **Fork the repository** on GitLab
 2. **Clone your fork:**
    ```bash
-   git clone https://gitlab.com/your-username/gitlab-mirror-to-github.git
-   cd gitlab-mirror-to-github
+   git clone https://gitlab.com/your-username/lab2hub.git
+   cd lab2hub
    # Note: Package will be renamed to lab2hub in future releases
    ```
 3. **Set up development environment:**
@@ -79,7 +79,7 @@ docs: update installation instructions
 ## Reporting Issues
 
 For bugs, questions, or feature requests:
-- **Open an issue** on GitLab: https://gitlab.com/user4302_Projects/coding/python/gitlab-mirror-to-github/-/issues
+- **Open an issue** on GitLab: https://gitlab.com/user4302_Projects/coding/python/lab2hub/-/issues
 - **Provide detailed information**:
   - Steps to reproduce
   - Expected vs actual behavior
