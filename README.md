@@ -4,7 +4,7 @@ A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way 
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8+-green.svg)
-![Version](https://img.shields.io/badge/version-1.6.1-orange.svg)
+![Version](https://img.shields.io/badge/version-1.6.2-orange.svg)
 
 ## Features 
 
@@ -293,7 +293,7 @@ pytest tests/test_config.py
 
 2. **Install from wheel:**
    ```bash
-   pip install dist/lab2hub-1.6.1-py3-none-any.whl
+   pip install dist/lab2hub-1.6.2-py3-none-any.whl
    ```
 
 ### With pip (Alternative)
@@ -305,7 +305,7 @@ pytest tests/test_config.py
 
 2. **Install from wheel:**
    ```bash
-   pip install dist/lab2hub-1.6.1-py3-none-any.whl
+   pip install dist/lab2hub-1.6.2-py3-none-any.whl
    ```
 
 ## Deployment

@@ -121,11 +121,10 @@ class Lab2Hub:
     def setup_mirror(self, project_name, project_id, github_repo_name=None):
         """Complete mirror setup workflow for a project.
         
-        This method orchestrates the full mirror creation process:
+        This method delegates to the mirror service for the complete setup process:
         1. Creates GitHub repository if it doesn't exist
         2. Sets up GitLab push mirror to GitHub
-        3. Configures local git remote for 2-way sync
-        4. Registers the mirror in the persistent registry
+        3. Registers the mirror in the persistent registry
         
         Args:
             project_name: Original GitLab project name
@@ -135,25 +134,6 @@ class Lab2Hub:
         Returns:
             True if mirror setup succeeded, False otherwise
         """
-        github_repo_name = github_repo_name or project_name
-        
-        # Step 1: Ensure GitHub repository exists, create if needed
-        repo = self.create_or_get_github_repo(github_repo_name)
-        if not repo:
-            print(f" Failed to setup mirror for {project_name}: GitHub repo creation failed")
-            return False
-        
-        # Step 2: Configure GitLab to push to GitHub repository
-        if not self.setup_gitlab_mirror(github_repo_name, project_id):
-            print(f" Failed to setup mirror for {project_name}: GitLab mirror setup failed")
-            return False
-        
-        # Step 3: Add GitHub remote to local repo for 2-way synchronization
-        # DISABLED: Local remote setup should be manual via setup-local-remote command
-        # This enables safe pulling from GitHub while maintaining GitLab as primary
-        # self.setup_local_remote(github_repo_name)
-        
-        # Step 4: Complete the setup and register the mirror
         return self.mirror_service.setup_complete_mirror(
             project_name, project_id, github_repo_name, self.github_service
         )

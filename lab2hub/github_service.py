@@ -45,21 +45,21 @@ class GitHubService:
         try:
             # Try to get existing repository first
             repo = self.gh_user.get_repo(project_name)
-            print(f" Found GitHub repo: {project_name}")
+            print(f"🔍 Found GitHub repo: {project_name}")
             return repo
         except:
             # Repository doesn't exist, create it
             try:
-                print(f" Creating GitHub repo: {project_name}...")
+                print(f"🏗️  Creating GitHub repo: {project_name}...")
                 repo = self.gh_user.create_repo(
                     project_name, 
                     private=False,  # Create public repositories for mirroring
                     description=f"Mirror of GitLab project {project_name}"
                 )
-                print(f" Created GitHub repo: {project_name}")
+                print(f"✅ Created GitHub repo: {project_name}")
                 return repo
             except Exception as e:
-                print(f" Error creating GitHub repo {project_name}: {e}")
+                print(f"❌ Error creating GitHub repo {project_name}: {e}")
                 return None
     
     def get_user(self):
