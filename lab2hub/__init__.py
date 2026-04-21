@@ -12,15 +12,15 @@ This package provides a comprehensive solution for:
 - Batch operations and flexible project selection
 
 Main Components:
-- MirrorManager: Core orchestration class
+- Lab2Hub: Core orchestration class
 - main(): CLI entry point function
 - Various service classes for API operations
 
 Example Usage:
-    from lab2hub import MirrorManager, main
+    from lab2hub import Lab2Hub, main
     
     # Programmatic usage
-    manager = MirrorManager()
+    manager = Lab2Hub()
     projects = manager.get_gitlab_projects()
     
     # CLI usage
@@ -38,12 +38,12 @@ __license__ = "MIT"
 __description__ = "GitLab to GitHub repository mirroring with 2-way sync"
 
 # Import primary public API components
-from .manager import MirrorManager
+from .manager import Lab2Hub
 from .cli import main
 
 # Define public API for clean imports
 __all__ = [
-    "MirrorManager",  # Main orchestration class
+    "Lab2Hub",  # Main orchestration class
     "main",           # CLI entry point
     "__version__",    # Package version
     "__author__"      # Package author

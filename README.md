@@ -4,7 +4,7 @@ A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way 
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8+-green.svg)
-![Version](https://img.shields.io/badge/version-1.5.1-orange.svg)
+![Version](https://img.shields.io/badge/version-1.6.0-orange.svg)
 
 ## Features 
 
@@ -14,7 +14,7 @@ A Python CLI tool for managing GitLab to GitHub repository mirroring with 2-way 
 - **Read-Only Mode**: Preview operations without making changes
 - **Registry Management**: JSON-based state persistence for mirror tracking
 - **Error Handling**: Robust error handling with retry mechanisms
-- **Local Git Integration**: Automatic setup of GitHub remotes in local repos
+- **Local Git Integration**: Manual setup of GitHub remotes in local repos via dedicated command
 
 ## Tech Stack / Built With 
 
@@ -131,6 +131,9 @@ If you prefer to use pip or need more control over the installation:
 
    # Force refresh GitLab cache
    uv run lab2hub --refresh
+
+   # Setup local GitHub remote for 2-way sync
+   uv run lab2hub --setup-local-remote
    ```
 
 ## Project Structure 
@@ -141,7 +144,7 @@ lab2hub/
 |   |-- __init__.py
 |   |-- cli.py              # Command-line interface
 |   |-- config.py           # Configuration management
-|   |-- manager.py          # Main MirrorManager class
+|   |-- core.py              # Main Lab2Hub class
 |   |-- client_manager.py   # API client management
 |   |-- project_service.py  # GitLab project operations
 |   |-- github_service.py   # GitHub repository operations
@@ -290,7 +293,7 @@ pytest tests/test_config.py
 
 2. **Install from wheel:**
    ```bash
-   pip install dist/lab2hub-1.5.1-py3-none-any.whl
+   pip install dist/lab2hub-1.6.0-py3-none-any.whl
    ```
 
 ### With pip (Alternative)
@@ -302,7 +305,7 @@ pytest tests/test_config.py
 
 2. **Install from wheel:**
    ```bash
-   pip install dist/lab2hub-1.5.1-py3-none-any.whl
+   pip install dist/lab2hub-1.6.0-py3-none-any.whl
    ```
 
 ## Deployment

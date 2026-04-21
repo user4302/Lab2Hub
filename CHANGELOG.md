@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0]
+
+### Added
+- `--setup-local-remote` CLI command for manual GitHub remote setup to current repository
+- Interactive mode for selecting mirrored projects and adding GitHub remotes
+
+### Changed
+- Renamed `MirrorManager` class to `Lab2Hub` throughout codebase for better naming consistency
+- Disabled automatic local remote setup in mirror setup workflow for manual control
+- Updated imports and exports to reflect class name changes
+
 ## [1.5.1]
 - Updated all repository URLs across documentation files
 - Added comprehensive uv installation and development instructions

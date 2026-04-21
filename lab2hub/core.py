@@ -1,4 +1,4 @@
-"""MirrorManager class for handling GitLab to GitHub mirroring operations."""
+"""Lab2Hub class for handling GitLab to GitHub mirroring operations."""
 
 import sys
 from pathlib import Path
@@ -10,9 +10,10 @@ from .github_service import GitHubService
 from .mirror_service import MirrorService
 from .registry import Registry
 from .local_operations import LocalOperations
+from .local_remote_cli import LocalRemoteCLI
 
 
-class MirrorManager:
+class Lab2Hub:
     """Main class for managing GitLab to GitHub mirrors.
     
     This class orchestrates the entire mirroring workflow by coordinating
@@ -31,7 +32,7 @@ class MirrorManager:
     """
     
     def __init__(self, config=None, read_only=False):
-        """Initialize the MirrorManager with configuration and services.
+        """Initialize the Lab2Hub with configuration and services.
         
         Uses dependency injection to create all required service instances.
         This architecture allows for easier testing and modularity.
@@ -62,6 +63,7 @@ class MirrorManager:
             self.registry
         )
         self.local_operations = LocalOperations(self.config)
+        self.local_remote_cli = LocalRemoteCLI(self.local_operations)
     
     def _sanitize_repo_name(self, name):
         """Sanitize repository name for GitHub compatibility.
@@ -107,6 +109,15 @@ class MirrorManager:
         """Add GitHub remote to local git repository if in a git directory."""
         return self.local_operations.setup_github_remote(project_name)
     
+    def run_setup_local_remote_mode(self):
+        """Run interactive mode for setting up local GitHub remotes.
+        
+        This mode allows users to select a mirrored project and add its
+        GitHub remote to the current local repository for 2-way synchronization.
+        """
+        registry = self.load_registry()
+        self.local_remote_cli.run_setup_local_remote_mode(registry)
+    
     def setup_mirror(self, project_name, project_id, github_repo_name=None):
         """Complete mirror setup workflow for a project.
         
@@ -138,8 +149,9 @@ class MirrorManager:
             return False
         
         # Step 3: Add GitHub remote to local repo for 2-way synchronization
+        # DISABLED: Local remote setup should be manual via setup-local-remote command
         # This enables safe pulling from GitHub while maintaining GitLab as primary
-        self.setup_local_remote(github_repo_name)
+        # self.setup_local_remote(github_repo_name)
         
         # Step 4: Complete the setup and register the mirror
         return self.mirror_service.setup_complete_mirror(

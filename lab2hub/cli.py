@@ -2,7 +2,7 @@
 
 import sys
 from .config import Config
-from .manager import MirrorManager
+from .core import Lab2Hub
 
 
 def main():
@@ -10,13 +10,14 @@ def main():
     
     This function serves as the primary interface for the command-line tool.
     It parses command-line arguments, validates configuration, and delegates
-    to the appropriate MirrorManager mode based on user flags.
+    to the appropriate Lab2Hub mode based on user flags.
     
     Supported Operation Modes:
     - Default: Interactive mirror setup mode for creating new mirrors
     - --read-only/-r: Preview mode - view projects without making changes
     - --refresh/-f: Force refresh GitLab project cache, bypassing local cache
     - --sync/-s: Sync mode - trigger immediate sync for existing mirrors
+    - --setup-local-remote: Add GitHub remote to current repository for 2-way sync
     
     Environment Variables Required:
     - GITLAB_TOKEN: GitLab Personal Access Token with api scope
@@ -34,6 +35,7 @@ def main():
     read_only = "--read-only" in sys.argv or "-r" in sys.argv
     refresh_cache = "--refresh" in sys.argv or "-f" in sys.argv
     sync_mode = "--sync" in sys.argv or "-s" in sys.argv
+    setup_local_remote = "--setup-local-remote" in sys.argv
     
     # Display active operation modes for user awareness
     if read_only:
@@ -42,6 +44,8 @@ def main():
         print(" CACHE REFRESH: Will force refresh GitLab data")
     if sync_mode:
         print(" SYNC MODE: Will trigger sync for existing mirrors")
+    if setup_local_remote:
+        print(" SETUP LOCAL REMOTE: Will add GitHub remote to current repository")
     print("=" * 40)
     
     # Initialize configuration from environment variables
@@ -60,13 +64,16 @@ def main():
             return
     
     try:
-        # Initialize MirrorManager with configuration and mode settings
-        manager = MirrorManager(config, read_only=read_only)
+        # Initialize Lab2Hub with configuration and mode settings
+        manager = Lab2Hub(config, read_only=read_only)
         
         # Route to appropriate mode based on command-line flags
         if sync_mode:
             # Sync mode: Trigger immediate sync for existing mirrors
             manager.run_sync_mode(force_refresh=refresh_cache)
+        elif setup_local_remote:
+            # Setup local remote mode: Add GitHub remote to current repository
+            manager.run_setup_local_remote_mode()
         else:
             # Default mode: Interactive mirror setup and management
             manager.run_cli(force_refresh=refresh_cache)
